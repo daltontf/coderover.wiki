@@ -1,1 +1,7 @@
-Welcome to the coderover wiki!
+h2. About Code Rover
+
+The Code Rover project provide a parser and an Abstract Syntax Tree (AST) evaluator for a simple programming language called CORAL (COde Rover Automation Language). It is intended to be use by other projects that can provide a user interface to the parser and evaluator.
+
+h3. CORAL
+
+TODO
