@@ -1,5 +1,3 @@
-h2. CORAL
-
 CORAL is designed to adhere to a separation of commands and queries. Commands can alter that state and do not return values.  Queries return values, but can not alter state of any kind.
 
 h3. Internals
