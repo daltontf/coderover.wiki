@@ -2,7 +2,7 @@ CORAL is designed to adhere to a separation of commands and queries. Commands ca
 
 h3. Internals
 
-The rover is "equipped" with a built-in stack and random access memory. The only type of data that can be stored in either is integers.
+The rover is "equipped" with a built-in stack and random access memory. The only type of data that can be stored in either are integers.
 
 h3. Commands
 
@@ -14,15 +14,25 @@ h4. LEFT and RIGHT
 
 Turns the rover 90 degrees in specified direction.
 
-h4. PUSH
+h4. PUSH (value:integer-expression)
 
-h4. POP
+Pushes specified value onto top of stack.
 
-h4. REPLACE
+h4. POP 
+
+Removed values on top of stack. 
+
+h4. REPLACE (value:integer-expression)
+
+Replaces value on top of stack with specified value.
 
 h4. PAINT
 
-h4. STORE
+Paints the current square the rover occupies.
+
+h4. STORE ( locaton:integer-expression, value:integer-expression)
+
+
 
 h3. Queries
 
@@ -32,7 +42,7 @@ Returns the integer value of the current grid "x" or "y" location.
 
 h4. DX and DY 
 
-Short for delta-x or delta-y. returns the integer value which reflects thechange in the X or Y location if the rover was to move FORWARD. 
+Short for delta-x or delta-y. returns the integer value which reflects the change in the X or Y location if the rover was to move FORWARD. 
 
 h4. TOP 
 
