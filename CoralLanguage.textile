@@ -1,0 +1,73 @@
+h2. CORAL
+
+CORAL is designed to adhere to a separation of commands and queries. Commands can alter that state and do not return values.  Queries return values, but can not alter state of any kind.
+
+h3. Internals
+
+The rover is "equipped" with a built-in stack and random access memory. The only type of data that can be stored in either is integers.
+
+h3. Commands
+
+h4. FORWARD
+
+Advances the rover one square forward.
+
+h4. LEFT and RIGHT
+
+Turns the rover 90 degrees in specified direction.
+
+h4. PUSH
+
+h4. POP
+
+h4. REPLACE
+
+h4. PAINT
+
+h4. STORE
+
+h3. Queries
+
+h4. X and Y
+
+Returns the integer value of the current grid "x" or "y" location.
+
+h4. DX and DY 
+
+Short for delta-x or delta-y. returns the integer value which reflects thechange in the X or Y location if the rover was to move FORWARD. 
+
+h4. TOP 
+
+Returns the integer value on top of stack. Program will abend if stack is empty.
+
+h4. DEPTH
+
+Returns the integer value of the current size of the stack. Zero value means empty.
+
+h4. ABS ( __integer expression__ )
+
+h4. MEM ( __integer expression__ )
+
+h4. MAX 
+
+h4. MIN
+
+h4. DISTANCEX
+
+h4. DISTANCEY
+
+h4. PAINTED
+
+h4. OBSTRUCTED
+
+h3. Flow Control
+
+h4. IF
+
+h4. WHILE
+
+h4. REPEAT
+
+h4. PROC
+
+h4. FUNC
