@@ -4,4 +4,14 @@ The Code Rover project provide a parser and an Abstract Syntax Tree (AST) evalua
 
 h3. CORAL
 
-TODO
+CORAL is designed to adhere to a separation of commands and queries. Commands can alter that state and do not return values.  Queries return values, but can not alter state of any kind.
+
+h4. Commands
+
+h5. Moving the robot FORWARD
+
+h5 Turning the robot (LEFT, RIGHT)
+
+h4. Queries
+
+h4. Flow Control
