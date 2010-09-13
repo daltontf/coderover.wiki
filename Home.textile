@@ -1,17 +1,37 @@
-h2. About Code Rover
+h1. About Code Rover
 
 The Code Rover project provides a parser and an Abstract Syntax Tree (AST) evaluator for a simple programming language called CORAL (COde Rover Automation Language). It is intended to be used by other projects that can provide a user interface to the parser and evaluator.
 
-h3. CORAL
+h2. CORAL
 
 CORAL is designed to adhere to a separation of commands and queries. Commands can alter that state and do not return values.  Queries return values, but can not alter state of any kind.
 
-h4. Commands
+h3. Commands
 
-h5. Moving the robot FORWARD
+h4. FORWARD
 
-h5. Turning the robot (LEFT, RIGHT)
+Advances the rover one square forward.
 
-h4. Queries
+h4. LEFT and RIGHT
 
-h4. Flow Control
+Turns the rover 90 degrees in specified direction.
+
+h3. Queries
+
+h4. X and Y
+
+Returns the current grid "x" or "y" location.
+
+h4. DX and DY
+
+Return the control delta-x or delta-y which reflect what change in the X or Y location if the rover was to move FORWARD.
+
+h3. Flow Control
+
+h4. IF
+
+h4. WHILE
+
+h4. REPEAT
+
+h4. DEF
