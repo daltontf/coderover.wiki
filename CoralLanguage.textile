@@ -1,4 +1,4 @@
-CORAL is designed to adhere to a separation of commands and queries. Commands can alter that state and do not return values.  Queries return values, but can not alter state of any kind.
+CORAL (COdeRover Automation Language) is designed to adhere to a separation of commands and queries. Commands can alter that state and do not return values.  Queries return values, but can not alter state of any kind.
 
 h3. Internals
 
@@ -32,9 +32,7 @@ Paints the current square the rover occupies.
 
 h4. STORE ( locaton:integer-expression, value:integer-expression)
 
-
-
-h3. Queries
+h3. Queries Returning Integers
 
 h4. X and Y
 
@@ -52,21 +50,35 @@ h4. DEPTH
 
 Returns the integer value of the current size of the stack. Zero value means empty.
 
-h4. ABS ( __integer expression__ )
+h4. ABS ( value:integer-expression )
 
-h4. MEM ( __integer expression__ )
+Return the absolute value of the expression value
 
-h4. MAX 
+h4. MEM ( value:integer-expression )
 
-h4. MIN
+Retrieve value stored in memory. Will abend program is outside bounds of memory. 
 
-h4. DISTANCEX
+h4. MAX ( value1:integer-expression, value2:integer-expression ) 
 
-h4. DISTANCEY
+Return the larger value of "value1" and "value2".
 
-h4. PAINTED
+h4. MIN ( value1:integer-expression, value2:integer-expression ) 
 
-h4. OBSTRUCTED
+Return the smaller value of "value1" and "value2".
+
+h4. DISTANCEX ( entity:entity-specification )
+
+
+
+h4. DISTANCEY ( entity:entity-specification )
+
+h3. Queries Returning Boolean Value
+
+Such queries are usable by IF and WHILE 
+
+h4. PAINTED (x: integer-expression, y:integer-expression)
+
+h4. OBSTRUCTED (x: integer-expression, y:integer-expression)
 
 h3. Flow Control
 
