@@ -15,7 +15,7 @@ h3. Commands
 
 h4. FORWARD
 
-Advances the rover one square forward.
+Advances the rover one square forward provided the square in front is not obstructed or out of the grid bounds. In that case FORWARD will have no effect.
 
 h4. LEFT and RIGHT
 
@@ -23,7 +23,7 @@ Turns the rover 90 degrees in specified direction.
 
 h4. PUSH (value:integer-expression)
 
-Pushes specified value onto top of stack.
+Pushes specified value onto top of stack. The stack does have a finite size and the program will fail with "Stack overflow" message if the size is exceeded.
 
 h4. POP 
 
@@ -41,7 +41,9 @@ h4. PAINT
 
 Paints the current square the rover occupies.
 
-h4. STORE ( locaton:integer-expression, value:integer-expression)
+h4. STORE ( locaton:integer-expression, value:integer-expression )
+
+Stores the value at location in memory. Will fail program with "Invalid MEM address" if location is less than zero or exceeds the upper bound of memory.
 
 h3. Queries Returning Integers
 
@@ -69,7 +71,7 @@ Return the absolute value of the expression value
 
 h4. MEM ( value:integer-expression )
 
-Retrieve value stored in memory. Will abend program is outside bounds of memory. 
+Retrieve value stored in memory. Will fail program with "Invalid MEM address" if location is less than zero or exceeds the upper bound of memory.
 
 h4. MAX ( value1:integer-expression, value2:integer-expression ) 
 
@@ -80,8 +82,6 @@ h4. MIN ( value1:integer-expression, value2:integer-expression )
 Return the smaller value of "value1" and "value2".
 
 h4. DISTANCEX ( entity:entity-specification )
-
-
 
 h4. DISTANCEY ( entity:entity-specification )
 
