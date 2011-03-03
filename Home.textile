@@ -29,9 +29,13 @@ h4. POP
 
 Removed values on top of stack. 
 
+If there is no value the program will fail with "Illegal operation performed on empty stack" message.
+
 h4. REPLACE (value:integer-expression)
 
 Replaces value on top of stack with specified value.
+
+If there is no value the program will fail with "Illegal operation performed on empty stack" message.
 
 h4. PAINT
 
@@ -51,7 +55,9 @@ Short for delta-x or delta-y. returns the integer value which reflects the chang
 
 h4. TOP 
 
-Returns the integer value on top of stack. Program will abend if stack is empty.
+Returns the integer value on top of stack. 
+
+If there is no value the program will fail with "Illegal operation performed on empty stack" message.
 
 h4. DEPTH
 
