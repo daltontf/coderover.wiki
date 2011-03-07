@@ -11,6 +11,16 @@ h3. Internals
 
 The rover is "equipped" with a built-in stack and random access memory. The only type of data that can be stored in either are integers.
 
+h3. Externals
+
+The rover operates on a grid of finite size.  
+
+h3. Expressions
+
+h4. Integer Expressions
+
+h4. Boolean Expressions
+
 h3. Commands
 
 h4. FORWARD
@@ -44,6 +54,10 @@ Paints the current square the rover occupies.
 h4. STORE ( locaton:integer-expression, value:integer-expression )
 
 Stores the value at location in memory. Will fail program with "Invalid MEM address" if location is less than zero or exceeds the upper bound of memory.
+
+h4. PRINT integer-expression | boolean-expression | string-constant [ + integer-expression | boolean-expression | string-constant ]...
+
+
 
 h3. Queries Returning Integers
 
@@ -83,7 +97,15 @@ Return the smaller value of "value1" and "value2".
 
 h4. DISTANCEX ( entity:entity-specification )
 
+Returns the between the rover current x location and the location of the specified entity. Program will fail with "Unknown entity" message, if entity does not exist. 
+
+For example, if the rover (x,y) = (2,2) and a FLAG is at (7,5), DISTANCEX(FLAG) will return 5. 
+
 h4. DISTANCEY ( entity:entity-specification )
+
+Returns the between the rover current x location and the location of the specified entity. Program will fail with "Unknown entity" message, if entity does not exist. 
+
+For example, if the rover (x,y) = (2,2) and a FLAG is at (7,5), DISTANCEY(FLAG) will return 3. 
 
 h3. Queries Returning Boolean Value
 
@@ -91,16 +113,24 @@ Such queries are usable by IF and WHILE
 
 h4. PAINTED (x: integer-expression, y:integer-expression)
 
+Returns whether a particular grid location is painted. Will fail program with "Grid location out of bounds" if specified location falls outside of the grid bounds. 
+
 h4. OBSTRUCTED (x: integer-expression, y:integer-expression)
+
+Returns whether a particular grid location is obstructed or outside of the grid bounds. 
 
 h3. Flow Control
 
-h4. IF
+h4. IF boolean-expression { commands } [ ELSE { commands } ]
 
-h4. WHILE
 
-h4. REPEAT
 
-h4. PROC
+h4. WHILE boolean-expression { commands }
 
-h4. FUNC
+h4. REPEAT integer-expression { commands }
+
+h4. PROC[EDURE] <procedure-name> { commands }
+
+h4. FUNC[TION] <function-name> ( integer-expression )
+
+h4. PRED[ICATE] <predicate-name> ( boolean-expression )
