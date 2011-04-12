@@ -123,14 +123,38 @@ h3. Flow Control
 
 h4. IF boolean-expression { commands } [ ELSE { commands } ]
 
-
+Execute commands based on the result of the boolean-expression.
 
 h4. WHILE boolean-expression { commands }
 
+Execute command while the result of the boolean-expression is true.
+
 h4. REPEAT integer-expression { commands }
+
+Repeat commands a number of times as specified by the integer-expression.
+
+h3. Procedures, Functions and Predicates
+
+    In CORAL, procedures and functions are differentiated by the factor the procedures can invoke commands, can change the state of the "world" (produce side-effects) and do not return any value. Functions do return a value but cannot invoke commands. Predicates are functions that return a boolean result.
+    Parameters are not formally declared and referenced by position using '$<parameter-position>' syntax where the first parameter-position is 1. Parameters are a comma-separated list of values enclosed in parenthesis 
 
 h4. PROC[EDURE] <procedure-name> { commands }
 
+Declare a procedure that execute commands when invoked.
+
+Example, Move in a square of a size passed to the procedure:
+
+PROC SQUARE {
+    REPEAT 4 {
+      FORWARD $1
+      RIGHT
+    }
+}
+   
+SQUARE(4) 
+
 h4. FUNC[TION] <function-name> ( integer-expression )
+
+Declare a function that that will evaluated the nested integer-expression. Functions declared do not use curly braces,'{'/'}', because the convention of CORAL is only commands go into curly braces.
 
 h4. PRED[ICATE] <predicate-name> ( boolean-expression )
