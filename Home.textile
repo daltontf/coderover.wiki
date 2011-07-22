@@ -19,6 +19,8 @@ h3. Expressions
 
 h4. Integer Expressions
 
+The simplest integer expression is a constant. Valid operations on integer are addition (+), subtraction (-), multiplication (*), division (/) and modulo (%).
+
 h4. Boolean Expressions
 
 h3. Commands
@@ -143,18 +145,23 @@ h4. PROC[EDURE] <procedure-name> { commands }
 Declare a procedure that execute commands when invoked.
 
 Example, Move in a square of a size passed to the procedure:
-
 PROC SQUARE {
     REPEAT 4 {
       FORWARD $1
       RIGHT
     }
-}
-   
+}   
 SQUARE(4) 
 
 h4. FUNC[TION] <function-name> ( integer-expression )
 
-Declare a function that that will evaluated the nested integer-expression. Functions declared do not use curly braces,'{'/'}', because the convention of CORAL is only commands go into curly braces.
+Declare a function that that will evaluate the nested integer-expression. Functions declared do not use curly braces,'{'/'}', because the convention of CORAL is only commands go into curly braces. 
 
+FUNC MAX (
+   @$1 > $2 ? $1 : $2@
+)
 h4. PRED[ICATE] <predicate-name> ( boolean-expression )
+
+Declare a function that evaluates the nested boolean-expression. 
+
+
