@@ -21,7 +21,17 @@ Integers are the only "first class" type in CORAL. There is lesser support of bo
 
 #### Integer Expressions
 
-The simplest integer expression is a constant. Valid operations on integer are addition (+), subtraction (-), multiplication (*), division (/) and modulo (%) along with unary negation of an expression. Expressions can be nested using parenthesis. Other valid integer expressions include invocations of built-in and used defined functions. 
+The simplest integer expression is a constant. Valid infix operations on integer are addition (+), subtraction (-), multiplication (*), division (/) and modulo (%) along with unary negation of an expression. 
+
+Nesting expressions nested require the use of parenthesis. This expression is legal:
+
+    (1 + 2) - 2
+
+Where this one is not:
+
+    1 + 2 - 2
+
+Other valid integer expressions include invocations of built-in and used defined functions. 
 
 ##### Queries Returning Integers
 
@@ -70,15 +80,6 @@ For example, if the rover (x,y) = (2,2) and a FLAG is at (7,5), DISTANCEX(FLAG) 
 Returns the between the rover current x location and the location of the specified entity. Program will fail with "Unknown entity" message, if entity does not exist. 
 
 For example, if the rover (x,y) = (2,2) and a FLAG is at (7,5), DISTANCEY(FLAG) will return 3. 
-
-#### Valid Integer Expressions
-    
-    (1 + 2) - 2
-
-
-#### Invalid Integer Expressions
-
-    1 + 2 - 2
 
 #### Boolean Expressions
 
@@ -171,13 +172,25 @@ Example, Move in a square of a size passed to the procedure:
 
 #### FUNC[TION] <function-name> ( integer-expression )
 
-Declare a function that that will evaluate the nested integer-expression. Functions declared do not use curly braces,'{'/'}', because the convention of CORAL is only commands go into curly braces. 
+Declare a function that that will evaluate the nested integer-expression. Functions declared use parenthesis, '('/')', instead of curly braces,'{'/'}', because the convention of CORAL is only commands go into curly braces. 
 
     FUNC MAX (
-       @$1 > $2 ? $1 : $2@
+       $1 > $2 ? $1 : $2
     )
 
+    PRINT("MAX(2,1) = " + MAX(2,2))
+
 #### PRED[ICATE] <predicate-name> ( boolean-expression )
+
+Declare a function that evaluates nested boolean-expression. Once again parenthesis are used 
+
+    PRED RELATIVE_SQUARE_PAINTED (
+        PAINTED(X + $1, Y + $2) 
+    )
+
+    PRED FORWARD_SQUARE_PAINTED (
+        RELATIVE_SQUARE_PAINTED(DX, DY) 
+    )
 
 Declare a function that evaluates the nested boolean-expression. 
 
