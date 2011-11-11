@@ -131,7 +131,13 @@ Paints the current square the rover occupies.
 
 Stores the value at location in memory. Will fail program with "Invalid MEM address" if location is less than zero or exceeds the upper bound of memory.
 
-#### PRINT integer-expression | boolean-expression | string-constant [ + integer-expression | boolean-expression | string-constant ]...
+#### PRINT integer-expression | boolean-expression | string-constant [ . integer-expression | boolean-expression | string-constant ]...
+
+Prints the value of one or more expressions to the console. The separator for the PRINT command is a period, ".".
+
+Example, print "true foo false 42" to the console:
+
+    PRINT (1 < 2)." foo ".(1 < 2)." ".(2 + 2).2
 
 
 
@@ -145,9 +151,19 @@ Execute commands based on the result of the boolean-expression.
 
 Execute command while the result of the boolean-expression is true.
 
+Example, Turn right while DX is not equal 1:
+
+    WHILE (DX != 1) {
+        RIGHT
+    }
+
 #### REPEAT integer-expression { commands }
 
 Repeat commands a number of times as specified by the integer-expression.
+
+Example, move RIGHT FORWARD three times:
+
+    REPEAT 3 { RIGHT FORWARD }
 
 ### Procedures, Functions and Predicates
 
@@ -192,5 +208,7 @@ Declare a function that evaluates nested boolean-expression. Once again parenthe
         RELATIVE_SQUARE_PAINTED(DX, DY) 
     )
 
-Declare a function that evaluates the nested boolean-expression. 
+    IF FORWARD_SQUARE_PAINTED {
+       RIGHT
+    }
 
