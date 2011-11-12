@@ -135,11 +135,9 @@ Stores the value at location in memory. Will fail program with "Invalid MEM addr
 
 Prints the value of one or more expressions to the console. The separator for the PRINT command is a period, ".".
 
-Example, print "true foo false 42" to the console:
+Example, to print "true foo false 42" to the console:
 
-    PRINT (1 < 2)." foo ".(1 < 2)." ".(2 + 2).2
-
-
+    PRINT (1 < 2)." foo ".(1 > 2)." ".(2 + 2).2
 
 ### Flow Control
 
@@ -153,7 +151,7 @@ Execute command while the result of the boolean-expression is true.
 
 Example, Turn right while DX is not equal 1:
 
-    WHILE (DX != 1) {
+    WHILE (DX <> 1) {
         RIGHT
     }
 
@@ -179,11 +177,10 @@ Example, Move in a square of a size passed to the procedure:
 
     PROC SQUARE {
       REPEAT 4 {
-        FORWARD $1
+        FORWARD 
         RIGHT
       }
     }   
-    
     SQUARE(4) 
 
 #### FUNC[TION] <function-name> ( integer-expression )
@@ -191,10 +188,9 @@ Example, Move in a square of a size passed to the procedure:
 Declare a function that that will evaluate the nested integer-expression. Functions declared use parenthesis, '('/')', instead of curly braces,'{'/'}', because the convention of CORAL is only commands go into curly braces. 
 
     FUNC MAX (
-       $1 > $2 ? $1 : $2
+        ($1 > $2) ? $1 : $2
     )
-
-    PRINT("MAX(2,1) = " + MAX(2,2))
+    PRINT "MAX(2,1) = " . MAX(2,2)
 
 #### PRED[ICATE] <predicate-name> ( boolean-expression )
 
@@ -203,11 +199,9 @@ Declare a function that evaluates nested boolean-expression. Once again parenthe
     PRED RELATIVE_SQUARE_PAINTED (
         PAINTED(X + $1, Y + $2) 
     )
-
     PRED FORWARD_SQUARE_PAINTED (
         RELATIVE_SQUARE_PAINTED(DX, DY) 
     )
-
     IF FORWARD_SQUARE_PAINTED {
        RIGHT
     }
