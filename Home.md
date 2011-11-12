@@ -1,6 +1,6 @@
 # About Code Rover
 
-The purpose of Code Rover is to provide an environment where intermediate programming concepts can be learned. The primary audience are ages 10 and older.
+The purpose of Code Rover is to provide an environment where intermediate programming concepts can be learned. 
 The Code Rover project provides a parser and an Abstract Syntax Tree (AST) evaluator for a simple programming language called CORAL (COde Rover Automation Language). It is intended to be used by other projects that can provide a user interface to the parser and evaluator.
 
 ## The CORAL Language
@@ -23,7 +23,7 @@ Integers are the only "first class" type in CORAL. There is lesser support of bo
 
 The simplest integer expression is a constant. Valid infix operations on integer are addition (+), subtraction (-), multiplication (*), division (/) and modulo (%) along with unary negation of an expression. 
 
-Nesting expressions nested require the use of parenthesis. This expression is legal:
+Nesting expressions require the use of parenthesis. This expression is legal:
 
     (1 + 2) - 2
 
@@ -31,7 +31,7 @@ Where this one is not:
 
     1 + 2 - 2
 
-Other valid integer expressions include invocations of built-in and used defined functions. 
+Other valid integer expressions include invocations of built-in and user defined functions. 
 
 ##### Queries Returning Integers
 
@@ -41,7 +41,7 @@ Returns the integer value of the current grid "x" or "y" location.
 
 ###### DX and DY 
 
-Short for delta-x or delta-y. returns the integer value which reflects the change in the X or Y location if the rover was to move FORWARD. 
+Short for delta-x or delta-y. These return the integer value which reflects the change in the X or Y location if the rover was to move FORWARD. 
 
 ###### TOP 
 
@@ -55,7 +55,13 @@ Returns the integer value of the current size of the stack. Zero value means emp
 
 ###### ABS ( value:integer-expression )
 
-Return the absolute value of the expression value
+Return the absolute value of the expression value. 
+
+Examples that all elevate to 2:
+
+    ABS(2)
+    ABS(-2)
+    ABS(0 - 2)
 
 ###### MEM ( value:integer-expression )
 
@@ -83,7 +89,16 @@ For example, if the rover (x,y) = (2,2) and a FLAG is at (7,5), DISTANCEY(FLAG) 
 
 #### Boolean Expressions
 
-Boolean expressions are used by IF and WHILE instructions. Valid open
+Boolean expressions are used by IF and WHILE instructions. 
+
+##### Comparison operators 
+
+ * =  : Equals
+ * >  : Greater than
+ * >= : Greater than or equals
+ * <  : Less than
+ * <= : Less than or equals
+ * <> : Not Equals
 
 ##### Queries Returning Boolean Value
 
