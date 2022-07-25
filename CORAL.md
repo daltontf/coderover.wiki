@@ -176,7 +176,7 @@ Repeat commands a number of times as specified by the integer-expression.
 
 Example, move RIGHT FORWARD three times:
 
-    `REPEAT 3 { RIGHT FORWARD }`
+    REPEAT 3 { RIGHT FORWARD }
 
 ### Procedures, Functions and Predicates
 
@@ -226,13 +226,15 @@ Declare a function that evaluates nested boolean-expression. Once again parenthe
 Here is CORAL program that programs the rover to move until obstructed, then turns right and continues until 
 it has turned nine times:
 
+    PUSH 9
+    WHILE (TOP > 0) {
+      WHILE NOT(OBSTRUCTED(X+DX, Y+DY)) {
+        FORWARD
+      }
+      RIGHT 
+      REPLACE (TOP - 1)
+    }
 
-PUSH 9
-WHILE (TOP > 0) {
-  WHILE NOT(OBSTRUCTED(X+DX, Y+DY)) {
-    FORWARD
-  }
-  RIGHT 
-  REPLACE (TOP - 1)
-}
+
+
 
