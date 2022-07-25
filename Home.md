@@ -1,7 +1,7 @@
 # About Code Rover
 
 The purpose of Code Rover is to provide an environment where intermediate programming concepts can be learned. 
-The Code Rover project provides a parser and an Abstract Syntax Tree (AST) evaluator for a simple programming language called CORAL (COde Rover Automation Language). It is intended to be used by other projects that can provide a user interface to the parser and evaluator.
+The Code Rover project provides a parser and an Abstract Syntax Tree (AST) evaluator for a minimalist programming language called CORAL (COde Rover Automation Language). It is intended to be used by other projects that can provide a user interface to the parser and evaluator.
 
 ## The CORAL Language
 
@@ -13,7 +13,7 @@ The rover is "equipped" with a built-in stack and random access memory. The only
 
 ### Externals
 
-The rover operates on a grid of finite size and capable of turning, moving forward and painting the grid square it occupies.  
+The rover operates on a grid of finite size and capable of turning, moving forward and painting the grid square it occupies. Grid squares can be "obstructed" and the rover can not move onto them.
 
 ### Expressions
 
@@ -94,8 +94,8 @@ Boolean expressions are used by IF and WHILE instructions.
 ##### Comparison operators 
 
  * =  : Equals
- * >  : Greater than
- * >= : Greater than or equals
+ * \>  : Greater than
+ * \>= : Greater than or equals
  * <  : Less than
  * <= : Less than or equals
  * <> : Not Equals
@@ -176,7 +176,7 @@ Repeat commands a number of times as specified by the integer-expression.
 
 Example, move RIGHT FORWARD three times:
 
-    REPEAT 3 { RIGHT FORWARD }
+    `REPEAT 3 { RIGHT FORWARD }`
 
 ### Procedures, Functions and Predicates
 
@@ -220,4 +220,19 @@ Declare a function that evaluates nested boolean-expression. Once again parenthe
     IF FORWARD_SQUARE_PAINTED {
        RIGHT
     }
+
+## Example
+
+Here is CORAL program that programs the rover to move until obstructed, then turns right and continues until 
+it has turned nine times:
+
+
+PUSH 9
+WHILE (TOP > 0) {
+  WHILE NOT(OBSTRUCTED(X+DX, Y+DY)) {
+    FORWARD
+  }
+  RIGHT 
+  REPLACE (TOP - 1)
+}
 
