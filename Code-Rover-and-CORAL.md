@@ -1,6 +1,7 @@
 # About Code Rover
 
-The purpose of Code Rover is to provide an environment where intermediate programming concepts can be learned. 
+The "itch" to make Code Rover was born out a presentation I did at a local user group regarding Scala parser combinators. The [Scala Logo](/daltontf/scala-logo) project was used for that talk. My children where young at the time and we once played a Flash game called Lightbot. I wanted to make something like Lightbot but with actual textual programming language. 
+
 The Code Rover project provides a parser and an Abstract Syntax Tree (AST) evaluator for a minimalist programming language called CORAL (COde Rover Automation Language). It is intended to be used by other projects that can provide a user interface to the parser and evaluator.
 
 ## The CORAL Language
